@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三阶魔方零基础入门指南 · 3D 交互式层先法教程</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="https://cdn.cubing.net/v0/js/cubing/twisty"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 移动端顶栏 -->
+    <header class="mobile-header">
+      <button id="menu-toggle" class="icon-btn" aria-label="打开学习目录">☰</button>
+      <div class="mobile-title">三阶魔方零基础指南</div>
+      <span id="mobile-progress" class="progress-pill">0/9</span>
+    </header>
+
+    <!-- 左侧导航栏 -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="cube-logo" aria-hidden="true">
+          <span class="c-y"></span><span class="c-b"></span><span class="c-r"></span>
+          <span class="c-g"></span><span class="c-w"></span><span class="c-o"></span>
+          <span class="c-r"></span><span class="c-y"></span><span class="c-g"></span>
+        </div>
+        <div>
+          <h1>三阶魔方小白指南</h1>
+          <p>层先法 LBL · 3D 跟练版</p>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>学习进度</span>
+          <strong id="progress-text">0 / 9 已掌握</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav id="nav-list" class="nav-list" aria-label="课程目录"></nav>
+
+      <div class="sidebar-footer">
+        <button id="reset-progress-btn" class="text-btn" type="button">重置学习进度</button>
+        <a href="#cheatsheet" id="jump-cheatsheet" class="text-btn">一页速查卡</a>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <div id="offline-banner" class="offline-banner hidden">
+        <strong>提示：</strong>3D 魔方组件需要联网加载（<code>cdn.cubing.net</code>）。若当前处于离线状态，图文口诀与公式速查仍可正常使用。
+      </div>
+
+      <!-- 顶部 Hero 欢迎条 -->
+      <section class="hero-card">
+        <div class="hero-badge">零基础友好 · 全程只需背 5 条核心公式</div>
+        <h2>跟着 3D 魔方，一步一步还原你的第一个三阶魔方</h2>
+        <p class="hero-desc">
+          本教程采用国际通用的<strong>白底黄顶 · 七步层先法（LBL）</strong>。每个步骤都配有可 360° 拖拽、支持 0.5x 慢放的 3D 魔方动画，手里拿一个魔方跟着转就能学会。
+        </p>
+        <div class="hero-actions">
+          <button id="start-learning-btn" class="btn primary" type="button">从第 0 课开始</button>
+          <button id="open-solver-btn" class="btn secondary" type="button">🧩 填色一键求解我的魔方</button>
+          <button id="open-cheatsheet-btn" class="btn secondary" type="button">全公式速查卡</button>
+        </div>
+      </section>
+
+      <!-- 动态渲染当前选中的章节 -->
+      <section id="lesson-container" class="lesson-container" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- 速查卡弹窗 3D 预览器 -->
+  <div id="preview-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">公式 3D 演示</h3>
+          <p id="modal-alg" class="alg-code"></p>
+        </div>
+        <button id="modal-close" class="icon-btn" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div id="modal-player-wrap" class="modal-player-wrap"></div>
+      <div class="modal-controls">
+        <button class="speed-btn active" data-modal-speed="0.6" type="button">0.6x 慢放</button>
+        <button class="speed-btn" data-modal-speed="1" type="button">1.0x 标准</button>
+        <button id="modal-replay" class="btn outline sm" type="button">↺ 重播动画</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
